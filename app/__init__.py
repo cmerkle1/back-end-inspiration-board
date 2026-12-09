@@ -1,10 +1,16 @@
 from flask import Flask
 from flask_cors import CORS
+from dotenv import load_dotenv
 import os
-# Import models, blueprints, and anything else needed to set up the app or database
+
+from app.db import db, migrate
+from app.models.board import Board
+from app.models.card import Card
 
 
 def create_app(config=None):
+    load_dotenv()
+
     app = Flask(__name__)
 
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -13,9 +19,9 @@ def create_app(config=None):
     if config:
         app.config.update(config)
 
-    # Initialize app with SQLAlchemy db and Migrate
-
-    # Register Blueprints 
+    db.init_app(app)
+    migrate.init_app(app, db)
 
     CORS(app)
+
     return app
